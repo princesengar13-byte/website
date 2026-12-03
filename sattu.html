@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Little Surprise For You 🌸</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-pink: #fff0f5;
+      --bg-cream: #fff9fb;
+      --accent-rose: #ff5c8a;
+      --accent-deep: #d81b60;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top left, #ffd6e7 0%, #fff5f8 45%, #ffe3ee 100%);
+      min-height: 100dvh;
+      overflow: hidden;
+      color: #4a2535;
+    }
+
+    h1, h2, .heading-font {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Floating / Popping Roses Layer */
+    #roses-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .pop-rose {
+      position: absolute;
+      bottom: -70px;
+      animation: floatUpRose var(--dur, 7.5s) ease-in-out forwards;
+      opacity: 0;
+      filter: drop-shadow(0 6px 14px rgba(255, 92, 138, 0.25));
+    }
+
+    @keyframes floatUpRose {
+      0% {
+        transform: translateY(0) scale(0.2) rotate(-15deg);
+        opacity: 0;
+      }
+      14% {
+        opacity: 1;
+        transform: translateY(-16vh) scale(1.15) rotate(12deg);
+      }
+      50% {
+        transform: translateY(-56vh) scale(1) rotate(-12deg);
+        opacity: 0.95;
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-116vh) scale(0.85) rotate(22deg);
+        opacity: 0;
+      }
+    }
+
+    /* Rich Kawaii Cartoon Cat Animations */
+    @keyframes kawaiiBreathe {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      50% { transform: translateY(-7px) scale(1.025, 0.975); }
+    }
+
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(14deg); }
+    }
+
+    @keyframes earLeftWiggle {
+      0%, 88%, 100% { transform: rotate(0deg); }
+      92% { transform: rotate(-10deg); }
+      96% { transform: rotate(5deg); }
+    }
+
+    @keyframes earRightWiggle {
+      0%, 85%, 100% { transform: rotate(0deg); }
+      90% { transform: rotate(10deg); }
+      95% { transform: rotate(-5deg); }
+    }
+
+    @keyframes kawaiiBlink {
+      0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+      46%, 94% { transform: scaleY(0.08); }
+    }
+
+    @keyframes happyDance {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+      20% { transform: translateY(-20px) rotate(-4deg) scale(0.95, 1.07); }
+      40% { transform: translateY(0) rotate(0deg) scale(1.07, 0.93); }
+      60% { transform: translateY(-16px) rotate(4deg) scale(0.96, 1.05); }
+      80% { transform: translateY(0) rotate(0deg) scale(1.04, 0.96); }
+    }
+
+    @keyframes cryTremble {
+      0%, 100% { transform: translateX(0) rotate(0deg) scale(1, 1); }
+      25% { transform: translateX(-3px) rotate(-1.5deg) scale(1.01, 0.99); }
+      50% { transform: translateX(0) rotate(0deg) scale(0.99, 1.01); }
+      75% { transform: translateX(3px) rotate(1.5deg) scale(1.01, 0.99); }
+    }
+
+    @keyframes tearStream {
+      0% { transform: translateY(0) scale(0.5); opacity: 0; }
+      25% { opacity: 1; transform: translateY(8px) scale(1); }
+      100% { transform: translateY(42px) scale(0.75); opacity: 0; }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.65); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes sparkleFloat {
+      0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.7; }
+      50% { transform: translateY(-8px) scale(1.15); opacity: 1; }
+    }
+
+    .cat-breathe {
+      animation: kawaiiBreathe 2.3s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .cat-tail {
+      animation: tailWag 1.8s ease-in-out infinite;
+      transform-origin: 168px 178px;
+    }
+
+    .cat-ear-l {
+      animation: earLeftWiggle 3.8s ease-in-out infinite;
+      transform-origin: 85px 72px;
+    }
+
+    .cat-ear-r {
+      animation: earRightWiggle 4.2s ease-in-out infinite;
+      transform-origin: 155px 72px;
+    }
+
+    .cat-eye-blink {
+      animation: kawaiiBlink 4.5s infinite;
+      transform-origin: center 92px;
+    }
+
+    .cat-happy {
+      animation: happyDance 0.95s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .cat-cry {
+      animation: cryTremble 0.42s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .tear-anim {
+      animation: tearStream 1.05s ease-in infinite;
+    }
+
+    .tear-anim-delay {
+      animation: tearStream 1.05s ease-in 0.52s infinite;
+    }
+
+    .sparkle-item {
+      animation: sparkleFloat 2s ease-in-out infinite;
+    }
+
+    .pop-in {
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .btn-pulse {
+      animation: heartbeat 1.8s ease-in-out infinite;
+    }
+
+    /* Glassmorphism Card */
+    .pastel-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2.5px solid rgba(255, 178, 206, 0.75);
+      box-shadow: 0 22px 48px rgba(233, 30, 99, 0.14), 0 6px 16px rgba(255, 105, 150, 0.12);
+    }
+
+    /* Floating Dodging Button */
+    #dodging-btn {
+      transition: left 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.15s ease;
+      z-index: 40;
+    }
+  </style>
+</head>
+<body class="relative flex items-center justify-center min-h-[100dvh] w-full px-4 py-6">
+
+  <!-- Continuous Floating & Popping White and Pink Roses -->
+  <div id="roses-container" aria-hidden="true"></div>
+
+  <!-- Top Right Soft Music Box Toggle -->
+  <div class="fixed top-3 right-3 z-50">
+    <button id="music-toggle" onclick="toggleMusic()" class="flex items-center gap-1.5 bg-white/90 hover:bg-white text-pink-600 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-full shadow-md border border-pink-200 transition active:scale-95 cursor-pointer" title="Toggle cute background music">
+      <span id="music-icon">🎵</span>
+      <span id="music-label">Music Off</span>
+    </button>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <main id="app-stage" class="relative z-10 w-full max-w-md mx-auto">
+
+    <!-- ==================== PAGE 1: WELCOME WITH BROWN CAT & BOUQUET ==================== -->
+    <section id="screen-welcome" class="pastel-card rounded-3xl p-6 sm:p-8 text-center pop-in">
+      <!-- Animated Cartoon Brown/Golden Cat Holding Pink & White Roses Bouquet -->
+      <div id="cat-slot-1" class="w-56 h-56 sm:w-64 sm:h-64 mx-auto mb-2 flex items-center justify-center"></div>
+
+      <div class="inline-block bg-pink-100/90 text-pink-700 text-xs font-bold px-3.5 py-1 rounded-full mb-2 border border-pink-200">
+        Special Delivery For You 💐
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-rose-700 mb-2 leading-tight">
+        Welcome to my websitee! 🌸
+      </h1>
+      <p class="text-sm sm:text-base text-rose-900/75 font-medium mb-6">
+        Dekho yeh billa tumhare liye white aur pink roses leke aaya hai... 🐾✨
+      </p>
+      <button id="enter-btn" onclick="goToScreen('screen-naraz')" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-lg shadow-lg shadow-pink-300/60 transition transform active:scale-95 btn-pulse cursor-pointer">
+        Enter ✨
+      </button>
+      <p class="text-[11px] text-pink-400 mt-2.5 font-semibold">Press Enter or tap button</p>
+    </section>
+
+    <!-- ==================== PAGE 2: ABHI BHI NARAZ HO? (YES DODGES, NO PROCEEDS) ==================== -->
+    <section id="screen-naraz" class="hidden pastel-card rounded-3xl p-6 sm:p-8 text-center pop-in">
+      <!-- Speech Bubble for "Tumhe meri qasam" after > 5 Yes attempts -->
+      <div id="qasam-bubble-1" class="hidden mb-2 pop-in">
+        <div class="relative inline-block bg-rose-600 text-white font-bold text-sm sm:text-base px-4 py-2.5 rounded-2xl shadow-md">
+          "Tumhe meri qasam... ab toh maan jao 😭🙏"
+          <div class="w-3 h-3 bg-rose-600 rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>
+        </div>
+      </div>
+
+      <!-- Animated Cartoon Cat Container -->
+      <div id="cat-slot-2" class="w-52 h-52 sm:w-56 sm:h-56 mx-auto mb-2 flex items-center justify-center"></div>
+
+      <h2 class="text-2xl sm:text-3xl font-bold text-rose-700 mb-4">
+        Abhi bhi naraz ho? 🥺
+      </h2>
+
+      <!-- Buttons Row: YES dodges around screen; NO stays steady with pleading text directly above it -->
+      <div class="flex items-end justify-center gap-4 mt-2 min-h-[96px]">
+        <!-- Placeholder slot for initial YES button -->
+        <div id="dodge-placeholder-1" class="w-28 h-12 flex items-center justify-center">
+          <button id="initial-dodge-1" onmouseenter="dodgeTrigger(1)" onclick="dodgeTrigger(1)" ontouchstart="dodgeTrigger(1)" class="py-3 px-8 rounded-2xl bg-gradient-to-r from-rose-400 to-pink-500 text-white font-bold text-lg shadow-md cursor-pointer">
+            Yes 😤
+          </button>
+        </div>
+
+        <!-- Column for Pleading Text directly above NO button -->
+        <div class="flex flex-col items-center">
+          <div class="min-h-[38px] flex items-center justify-center mb-2">
+            <p id="plead-text-1" class="text-xs sm:text-sm font-bold text-pink-600 bg-pink-100/95 px-3.5 py-1 rounded-full border border-pink-200 transition-all duration-200 opacity-0 scale-90 whitespace-nowrap shadow-sm">
+              Are maan jao na... 🥺
+            </p>
+          </div>
+          <!-- Stationary NO button ("Nahi hoon naraz") -->
+          <button id="target-btn-1" onclick="handleTargetNaraz()" class="py-3 px-8 rounded-2xl bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-500 hover:to-green-600 text-white font-bold text-lg shadow-lg shadow-green-200 transition transform active:scale-95 cursor-pointer z-20">
+            No 💖
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: HONEST APOLOGY & CLEARING THE AIR ==================== -->
+    <section id="screen-apology" class="hidden pastel-card rounded-3xl p-6 sm:p-7 text-center pop-in">
+      <!-- Sincere, slightly shy apologetic cat -->
+      <div id="cat-slot-apology" class="w-40 h-40 sm:w-44 sm:h-44 mx-auto mb-2 flex items-center justify-center"></div>
+
+      <div class="inline-block bg-rose-100/90 text-rose-700 text-xs font-bold px-3.5 py-1 rounded-full mb-3 border border-rose-200">
+        Dil Se Ek Sachhi Baat 🤍🌸
+      </div>
+
+      <div class="bg-white/75 rounded-2xl p-4 sm:p-5 border border-pink-200/80 shadow-inner mb-5 text-left sm:text-center">
+        <p class="text-[14px] sm:text-[15px] leading-relaxed text-rose-950/90 font-semibold">
+          Ek baat clear karni thi... mujhe tumhare upar crush nahi hai. Woh toh main khudko guilty feel kar raha tha aur kuch wajah thi meri usko karne ki, par main apne aap se khud hi disappoint hoon aur sachhe dil se dobara maafi maangta hoon. Anyway, jab mera naam crush ki list mein doosron ko batao toh blush mat karna 😉
+        </p>
+      </div>
+
+      <button onclick="handleApologyForgiven()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-400 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-lg shadow-lg shadow-pink-300/60 transition transform active:scale-95 btn-pulse cursor-pointer">
+        Chalo maaf kiya 💖✨
+      </button>
+    </section>
+
+    <!-- ==================== PAGE 4: INSTAGRAM FOLLOW BACK (NO DODGES, YES PROCEEDS) ==================== -->
+    <section id="screen-insta" class="hidden pastel-card rounded-3xl p-6 sm:p-8 text-center pop-in">
+      <!-- Speech Bubble for "Tumhe meri qasam" after > 5 No attempts -->
+      <div id="qasam-bubble-2" class="hidden mb-2 pop-in">
+        <div class="relative inline-block bg-rose-600 text-white font-bold text-sm sm:text-base px-4 py-2.5 rounded-2xl shadow-md">
+          "Tumhe meri qasam... follow back kar do 😭🙏"
+          <div class="w-3 h-3 bg-rose-600 rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>
+        </div>
+      </div>
+
+      <!-- Animated Cartoon Cat Container -->
+      <div id="cat-slot-3" class="w-52 h-52 sm:w-56 sm:h-56 mx-auto mb-2 flex items-center justify-center"></div>
+
+      <h2 class="text-xl sm:text-2xl font-bold text-rose-700 mb-3 leading-snug">
+        Ab jaate jaate mujhe follow back bhi kar do Instagram par, request kab ki bheji hai kar lo! 😉
+      </h2>
+
+      <!-- Buttons Row: YES stays steady with pleading text above it; NO dodges around screen -->
+      <div class="flex items-end justify-center gap-4 mt-2 min-h-[96px]">
+        <div class="flex flex-col items-center">
+          <div class="min-h-[38px] flex items-center justify-center mb-2">
+            <p id="plead-text-2" class="text-xs sm:text-sm font-bold text-pink-600 bg-pink-100/95 px-3.5 py-1 rounded-full border border-pink-200 transition-all duration-200 opacity-0 scale-90 whitespace-nowrap shadow-sm">
+              Are kar do na follow! 🥺
+            </p>
+          </div>
+          <button id="target-btn-2" onclick="handleTargetInsta()" class="py-3 px-8 rounded-2xl bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-500 hover:to-green-600 text-white font-bold text-lg shadow-lg shadow-green-200 transition transform active:scale-95 cursor-pointer z-20">
+            Yes 💖
+          </button>
+        </div>
+
+        <div id="dodge-placeholder-2" class="w-28 h-12 flex items-center justify-center">
+          <button id="initial-dodge-2" onmouseenter="dodgeTrigger(2)" onclick="dodgeTrigger(2)" ontouchstart="dodgeTrigger(2)" class="py-3 px-8 rounded-2xl bg-gradient-to-r from-rose-400 to-pink-500 text-white font-bold text-lg shadow-md cursor-pointer">
+            No 🙈
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: YOU ARE AWESOME FINALE ==================== -->
+    <section id="screen-final" class="hidden pastel-card rounded-3xl p-6 sm:p-8 text-center pop-in">
+      <div id="cat-slot-4" class="w-56 h-56 sm:w-60 sm:h-60 mx-auto mb-2 flex items-center justify-center"></div>
+
+      <div class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3.5 py-1 rounded-full mb-2 border border-amber-300">
+        Yayyy!! Best Person Ever 🌟
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold text-rose-600 mb-3">
+        You are awesome! ✨💖
+      </h1>
+      <p class="text-sm sm:text-base text-rose-900/80 font-medium mb-6">
+        Ab jaldi se request accept kar lena! 😄🐾
+      </p>
+
+      <!-- Direct Instagram Button: Replace YOUR_INSTAGRAM_USERNAME below with your actual Instagram handle -->
+      <a href="https://www.instagram.com/satvendraxsengar/" target="_blank" rel="noopener noreferrer" class="block w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-pink-600 to-amber-500 hover:opacity-95 text-white font-bold text-lg shadow-lg shadow-pink-300/70 transition transform active:scale-95">
+        Open Instagram 📲
+      </a>
+
+      <button onclick="goToScreen('screen-welcome')" class="mt-4 text-xs font-bold text-pink-500 hover:text-rose-600 underline underline-offset-4 transition cursor-pointer">
+        Replay from start ↺
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Floating Dodging Button (Used for 'Yes' on Page 2 and 'No' on Page 4) -->
+  <button id="dodging-btn" onmouseenter="dodgeCurrentStage()" onclick="dodgeCurrentStage()" ontouchstart="dodgeCurrentStage()" class="hidden fixed py-3 px-8 rounded-2xl bg-gradient-to-r from-rose-400 to-pink-500 text-white font-bold text-lg shadow-xl border-2 border-white cursor-pointer">
+    Yes 😤
+  </button>
+
+  <script>
+    // ==========================================
+    // 1. STATE & PLEADING MESSAGES
+    // ==========================================
+    let currentStage = 1; // 1: welcome, 2: naraz, 3: apology, 4: insta, 5: final
+    let attemptsStage1 = 0; // Tracks 'Yes' dodges on Page 2
+    let attemptsStage2 = 0; // Tracks 'No' dodges on Page 4
+
+    // 6 distinct Hinglish pleading phrases for Page 2 ("Abhi bhi naraz ho?")
+    const pleadingMessagesStage1 = [
+      "Are maan jao na... 🥺",
+      "Itni bhi kya narazgi... 🌸",
+      "Please yaar, sorry bola toh... 🐾",
+      "Ek chance toh de do... 😊",
+      "Dekho billa bhi sad ho gaya... 💖",
+      "Ab toh No daba hi do! ✨"
+    ];
+
+    // 6 distinct Hinglish pleading phrases for Page 4 ("Instagram follow back")
+    const pleadingMessagesStage2 = [
+      "Are kar do na follow! 🥺",
+      "Request kab se pending hai! 📩",
+      "Itna bhaav mat khao 😅",
+      "Ek follow back hi toh maanga hai! 🌸",
+      "Pleaseee Yes daba do na! 🐾",
+      "Ab toh kar hi do yaar! 💖"
+    ];
+
+    // ==========================================
+    // 2. REALISTIC BOTANICAL ROSE SVG HELPER
+    // ==========================================
+    function getRealisticRoseMarkup(type, uid) {
+      const isWhite = type === 'white';
+      const cOuter1 = isWhite ? '#ffffff' : '#ff8fab';
+      const cOuter2 = isWhite ? '#f8e8ee' : '#e01e5a';
+      const cMid1   = isWhite ? '#fffdf9' : '#ff4d6d';
+      const cMid2   = isWhite ? '#eed6df' : '#a4133c';
+      const cInner1 = isWhite ? '#fff5f7' : '#ff758f';
+      const cInner2 = isWhite ? '#e2c2ce' : '#800f2f';
+      const cStroke = isWhite ? '#e5c1cd' : '#9e1946';
+
+      return `
+        <defs>
+          <radialGradient id="rg-out-${uid}" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="${cOuter1}"/>
+            <stop offset="70%" stop-color="${cOuter2}"/>
+            <stop offset="100%" stop-color="${cMid2}"/>
+          </radialGradient>
+          <radialGradient id="rg-mid-${uid}" cx="40%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="${cMid1}"/>
+            <stop offset="80%" stop-color="${cMid2}"/>
+            <stop offset="100%" stop-color="${cInner2}"/>
+          </radialGradient>
+          <radialGradient id="rg-in-${uid}" cx="45%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="${cInner1}"/>
+            <stop offset="100%" stop-color="${cInner2}"/>
+          </radialGradient>
+          <linearGradient id="leaf-grad-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#52b788"/>
+            <stop offset="100%" stop-color="#1b4332"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Realistic Veined Rose Leaves & Sepals -->
+        <g>
+          <path d="M24 26 C10 22, 4 30, 8 38 C16 39, 22 33, 24 26 Z" fill="url(#leaf-grad-${uid})" stroke="#1b4332" stroke-width="0.9"/>
+          <path d="M10 36 L22 27" stroke="#95d5b2" stroke-width="0.7" stroke-linecap="round"/>
+          <path d="M24 26 C38 22, 44 30, 40 38 C32 39, 26 33, 24 26 Z" fill="url(#leaf-grad-${uid})" stroke="#1b4332" stroke-width="0.9"/>
+          <path d="M38 36 L26 27" stroke="#95d5b2" stroke-width="0.7" stroke-linecap="round"/>
+          <!-- Pointed Sepal Tips -->
+          <polygon points="24,6 21,14 27,14" fill="#2d6a4f"/>
+          <polygon points="9,15 16,17 14,22" fill="#2d6a4f"/>
+          <polygon points="39,15 32,17 34,22" fill="#2d6a4f"/>
+        </g>
+
+        <!-- Outer Cupped Rose Petals -->
+        <path d="M24 9 C14 9, 9 17, 11 25 C12 31, 18 36, 24 36 C30 36, 36 31, 37 25 C39 17, 34 9, 24 9 Z"
+              fill="url(#rg-out-${uid})" stroke="${cStroke}" stroke-width="0.8"/>
+        <path d="M11 22 C8 27, 13 37, 24 38 C35 37, 40 27, 37 22 C34 29, 29 33, 24 33 C19 33, 14 29, 11 22 Z"
+              fill="url(#rg-out-${uid})" stroke="${cStroke}" stroke-width="0.8"/>
+        <path d="M13 15 C16 11, 22 10, 24 13 C26 10, 32 11, 35 15 C32 18, 28 17, 24 17 C20 17, 16 18, 13 15 Z"
+              fill="url(#rg-out-${uid})" stroke="${cStroke}" stroke-width="0.7"/>
+
+        <!-- Mid Overlapping Shaded Petals -->
+        <path d="M15 21 C14 14, 22 12, 26 15 C31 13, 35 18, 33 24 C31 29, 26 32, 22 31 C17 30, 15 26, 15 21 Z"
+              fill="url(#rg-mid-${uid})" stroke="${cStroke}" stroke-width="0.8"/>
+        <path d="M16 24 C19 29, 29 29, 32 23 C31 28, 27 32, 23 32 C19 32, 16 28, 16 24 Z"
+              fill="url(#rg-out-${uid})" stroke="${cStroke}" stroke-width="0.7"/>
+
+        <!-- Deep Spiral Inner Rose Bud -->
+        <path d="M19 21 C19 16, 29 16, 29 21 C29 26, 21 27, 20 22 C20 19, 26 18, 26 21 C26 23, 22 24, 22 21"
+              fill="url(#rg-in-${uid})" stroke="${cStroke}" stroke-width="0.9" stroke-linecap="round"/>
+      `;
+    }
+
+    // ==========================================
+    // 3. EXPRESSIVE KAWAII CARTOON BROWN/YELLOW CAT SVGs
+    // ==========================================
+    function getCatSVG(mood) {
+      // mood: 'bouquet' | 'cute' | 'apology' | 'crying' | 'happy'
+      const furMain = "#e09f50";      // Rich cartoon golden-brown fur
+      const furShade = "#c68236";     // Warm shading
+      const furLight = "#fff1cf";     // Creamy yellow muzzle, belly & paws
+      const outline = "#5c3614";      // Clean cartoon outline stroke
+      const blush = "#ff6b9d";        // Kawaii rosy cheeks
+
+      if (mood === 'bouquet') {
+        return `
+          <svg viewBox="0 0 240 240" class="w-full h-full cat-breathe overflow-visible">
+            <!-- Soft Ground Shadow -->
+            <ellipse cx="120" cy="224" rx="58" ry="10" fill="rgba(216, 27, 96, 0.14)"/>
+
+            <!-- Animated Wagging Tail -->
+            <g class="cat-tail">
+              <path d="M168 178 Q216 162 206 122 Q200 105 186 118 Q178 128 190 136" fill="none" stroke="${outline}" stroke-width="18" stroke-linecap="round"/>
+              <path d="M168 178 Q216 162 206 122 Q200 105 186 118 Q178 128 190 136" fill="none" stroke="${furMain}" stroke-width="12" stroke-linecap="round"/>
+              <circle cx="190" cy="136" r="6" fill="${furLight}"/>
+            </g>
+
+            <!-- Chubby Kawaii Body -->
+            <ellipse cx="120" cy="176" rx="52" ry="47" fill="${furMain}" stroke="${outline}" stroke-width="3.5"/>
+            <ellipse cx="120" cy="183" rx="34" ry="33" fill="${furLight}"/>
+
+            <!-- Little Cartoon Feet -->
+            <ellipse cx="94" cy="218" rx="16" ry="9" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+            <ellipse cx="146" cy="218" rx="16" ry="9" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+
+            <!-- Twitching Left & Right Ears -->
+            <g class="cat-ear-l">
+              <polygon points="70,84 58,28 106,60" fill="${furMain}" stroke="${outline}" stroke-width="3.5" stroke-linejoin="round"/>
+              <polygon points="74,75 67,42 96,62" fill="#ff9ebb"/>
+            </g>
+            <g class="cat-ear-r">
+              <polygon points="170,84 182,28 134,60" fill="${furMain}" stroke="${outline}" stroke-width="3.5" stroke-linejoin="round"/>
+              <polygon points="166,75 173,42 144,62" fill="#ff9ebb"/>
+            </g>
+
+            <!-- Big Round Cartoon Head -->
+            <ellipse cx="120" cy="95" rx="60" ry="49" fill="${furMain}" stroke="${outline}" stroke-width="3.5"/>
+            <path d="M111 49 L111 63 M120 47 L120 66 M129 49 L129 63" stroke="${furShade}" stroke-width="4" stroke-linecap="round"/>
+            <path d="M61 96 L52 93 L60 103 L53 108 L64 111" fill="${furMain}" stroke="${outline}" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M179 96 L188 93 L180 103 L187 108 L176 111" fill="${furMain}" stroke="${outline}" stroke-width="3" stroke-linejoin="round"/>
+
+            <!-- Blinking Anime Eyes -->
+            <g class="cat-eye-blink">
+              <ellipse cx="95" cy="92" rx="11.5" ry="12.5" fill="#29150c"/>
+              <circle cx="91" cy="87" r="4.5" fill="#ffffff"/>
+              <circle cx="99" cy="96" r="2.2" fill="#ffffff"/>
+              <ellipse cx="145" cy="92" rx="11.5" ry="12.5" fill="#29150c"/>
+              <circle cx="141" cy="87" r="4.5" fill="#ffffff"/>
+              <circle cx="149" cy="96" r="2.2" fill="#ffffff"/>
+            </g>
+
+            <!-- Rosy Cheeks -->
+            <ellipse cx="77" cy="105" rx="10" ry="6" fill="${blush}" opacity="0.75"/>
+            <ellipse cx="163" cy="105" rx="10" ry="6" fill="${blush}" opacity="0.75"/>
+
+            <!-- Cute Cat Muzzle & :3 Smile -->
+            <ellipse cx="120" cy="111" rx="20" ry="14" fill="${furLight}"/>
+            <polygon points="114,103 126,103 120,110" fill="#ff5c8a" stroke="${outline}" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M109 114 Q114.5 121 120 114 Q125.5 121 131 114" fill="none" stroke="${outline}" stroke-width="2.8" stroke-linecap="round"/>
+
+            <!-- Whiskers -->
+            <path d="M66 96 L44 91 M66 105 L44 108 M174 96 L196 91 M174 105 L196 108" stroke="${outline}" stroke-width="2.2" stroke-linecap="round"/>
+
+            <!-- Lush Realistic White & Pink Roses Bouquet -->
+            <g transform="translate(76, 120)">
+              <!-- Silk Bouquet Wrap & Satin Ribbon -->
+              <polygon points="8,42 80,42 44,96" fill="#fff0f6" stroke="#f48fb1" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="16,42 72,42 44,96" fill="#ffe0ec" opacity="0.7"/>
+              <path d="M27 60 Q44 68 61 60" fill="none" stroke="#e01e5a" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M44 64 L35 76 M44 64 L53 76" stroke="#e01e5a" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="44" cy="64" r="4.5" fill="#ff4d6d"/>
+
+              <!-- Realistic Botanical Roses inside Bouquet -->
+              <g transform="translate(26, 20) scale(0.76)">
+                ${getRealisticRoseMarkup('pink', 'bq1')}
+              </g>
+              <g transform="translate(46, 20) scale(0.76)">
+                ${getRealisticRoseMarkup('white', 'bq2')}
+              </g>
+              <g transform="translate(8, 28) scale(0.78)">
+                ${getRealisticRoseMarkup('white', 'bq3')}
+              </g>
+              <g transform="translate(64, 28) scale(0.78)">
+                ${getRealisticRoseMarkup('pink', 'bq4')}
+              </g>
+              <g transform="translate(22, 34) scale(0.82)">
+                ${getRealisticRoseMarkup('pink', 'bq5')}
+              </g>
+              <g transform="translate(48, 34) scale(0.82)">
+                ${getRealisticRoseMarkup('white', 'bq6')}
+              </g>
+              <g transform="translate(35, 26) scale(0.85)">
+                ${getRealisticRoseMarkup('white', 'bq7')}
+              </g>
+            </g>
+
+            <!-- Cute Paws Holding Bouquet -->
+            <ellipse cx="88" cy="170" rx="14" ry="11" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+            <ellipse cx="152" cy="170" rx="14" ry="11" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+          </svg>
+        `;
+      }
+
+      if (mood === 'apology') {
+        // Sincere, slightly shy/apologetic warm pose with gentle smile & holding a single pink rose
+        return `
+          <svg viewBox="0 0 240 240" class="w-full h-full cat-breathe overflow-visible">
+            <ellipse cx="120" cy="224" rx="56" ry="10" fill="rgba(216, 27, 96, 0.14)"/>
+
+            <!-- Gentle Swaying Tail -->
+            <g class="cat-tail">
+              <path d="M168 182 Q210 172 204 136" fill="none" stroke="${outline}" stroke-width="17" stroke-linecap="round"/>
+              <path d="M168 182 Q210 172 204 136" fill="none" stroke="${furMain}" stroke-width="11" stroke-linecap="round"/>
+            </g>
+
+            <!-- Body -->
+            <ellipse cx="120" cy="176" rx="52" ry="47" fill="${furMain}" stroke="${outline}" stroke-width="3.5"/>
+            <ellipse cx="120" cy="183" rx="34" ry="33" fill="${furLight}"/>
+            <ellipse cx="94" cy="218" rx="16" ry="9" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+            <ellipse cx="146" cy="218" rx="16" ry="9" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+
+            <!-- Slightly Tilted Sincere Ears -->
+            <g class="cat-ear-l">
+              <polygon points="70,86 52,34 105,61" fill="${furMain}" stroke="${outline}" stroke-width="3.5" stroke-linejoin="round"/>
+              <polygon points="74,77 62,46 95,63" fill="#ff9ebb"/>
+            </g>
+            <g class="cat-ear-r">
+              <polygon points="170,86 188,34 135,61" fill="${furMain}" stroke="${outline}" stroke-width="3.5" stroke-linejoin="round"/>
+              <polygon points="166,77 178,46 145,63" fill="#ff9ebb"/>
+            </g>
+
+            <!-- Head -->
+            <ellipse cx="120" cy="96" rx="60" ry="49" fill="${furMain}" stroke="${outline}" stroke-width="3.5"/>
+            <path d="M111 49 L111 63 M120 47 L120 66 M129 49 L129 63" stroke="${furShade}" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Soft Sincere Eyebrows -->
+            <path d="M84 76 Q95 72 105 78 M156 76 Q145 72 135 78" fill="none" stroke="${outline}" stroke-width="3.2" stroke-linecap="round"/>
+
+            <!-- Warm Blinking Eyes -->
+            <g class="cat-eye-blink">
+              <ellipse cx="95" cy="93" rx="11.5" ry="12.5" fill="#29150c"/>
+              <circle cx="91" cy="88" r="4.5" fill="#ffffff"/>
+              <circle cx="99" cy="97" r="2.2" fill="#ffffff"/>
+              <ellipse cx="145" cy="93" rx="11.5" ry="12.5" fill="#29150c"/>
+              <circle cx="141" cy="88" r="4.5" fill="#ffffff"/>
+              <circle cx="149" cy="97" r="2.2" fill="#ffffff"/>
+            </g>
+
+            <!-- Soft Blush -->
+            <ellipse cx="77" cy="107" rx="10.5" ry="6" fill="${blush}" opacity="0.78"/>
+            <ellipse cx="163" cy="107" rx="10.5" ry="6" fill="${blush}" opacity="0.78"/>
+
+            <!-- Muzzle with Gentle Honest Smile -->
+            <ellipse cx="120" cy="113" rx="20" ry="14" fill="${furLight}"/>
+            <polygon points="114,105 126,105 120,111" fill="#ff5c8a"/>
+            <path d="M111 117 Q120 123 129 117" fill="none" stroke="${outline}" stroke-width="2.8" stroke-linecap="round"/>
+
+            <!-- Whiskers -->
+            <path d="M66 96 L44 91 M66 105 L44 108 M174 96 L196 91 M174 105 L196 108" stroke="${outline}" stroke-width="2.2" stroke-linecap="round"/>
+
+            <!-- Single Realistic Rose Held Politely -->
+            <path d="M120 156 L120 198" stroke="#2d6a4f" stroke-width="3.5" stroke-linecap="round"/>
+            <g transform="translate(101, 132) scale(0.8)">
+              ${getRealisticRoseMarkup('pink', 'ap1')}
+            </g>
+
+            <!-- Paws Held Together Politely -->
+            <ellipse cx="107" cy="174" rx="13" ry="14" transform="rotate(-12 107 174)" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+            <ellipse cx="133" cy="174" rx="13" ry="14" transform="rotate(12 133 174)" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+          </svg>
+        `;
+      }
+
+      if (mood === 'crying') {
+        return `
+          <svg viewBox="0 0 240 240" class="w-full h-full cat-cry overflow-visible">
+            <ellipse cx="120" cy="224" rx="56" ry="10" fill="rgba(216, 27, 96, 0.14)"/>
+
+            <!-- Droopy Sad Tail -->
+            <path d="M168 188 Q202 206 212 190" fill="none" stroke="${outline}" stroke-width="16" stroke-linecap="round"/>
+            <path d="M168 188 Q202 206 212 190" fill="none" stroke="${furMain}" stroke-width="10" stroke-linecap="round"/>
+
+            <!-- Body -->
+            <ellipse cx="120" cy="176" rx="52" ry="47" fill="${furMain}" stroke="${outline}" stroke-width="3.5"/>
+            <ellipse cx="120" cy="183" rx="34" ry="33" fill="${furLight}"/>
+            <ellipse cx="94" cy="218" rx="16" ry="9" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+            <ellipse cx="146" cy="218" rx="16" ry="9" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+
+            <!-- Droopy Sad Ears -->
+            <polygon points="70,88 40,56 104,64" fill="${furMain}" stroke="${outline}" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="170,88 200,56 136,64" fill="${furMain}" stroke="${outline}" stroke-width="3.5" stroke-linejoin="round"/>
+
+            <!-- Head -->
+            <ellipse cx="120" cy="96" rx="60" ry="49" fill="${furMain}" stroke="${outline}" stroke-width="3.5"/>
+
+            <!-- Sad Puppy Eyebrows -->
+            <path d="M82 76 L104 83 M158 76 L136 83" stroke="${outline}" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Crying Tightly Shut Eyes -->
+            <path d="M84 95 Q95 86 106 95" fill="none" stroke="${outline}" stroke-width="4" stroke-linecap="round"/>
+            <path d="M134 95 Q145 86 156 95" fill="none" stroke="${outline}" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Animated Waterfall Tears -->
+            <path d="M86 98 Q78 112 86 120 Q94 112 86 98 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5" class="tear-anim"/>
+            <path d="M154 98 Q146 112 154 120 Q162 112 154 98 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5" class="tear-anim-delay"/>
+
+            <!-- Deep Blush -->
+            <ellipse cx="77" cy="108" rx="11" ry="6.5" fill="${blush}" opacity="0.82"/>
+            <ellipse cx="163" cy="108" rx="11" ry="6.5" fill="${blush}" opacity="0.82"/>
+
+            <!-- Trembling Pleading Mouth -->
+            <ellipse cx="120" cy="114" rx="20" ry="14" fill="${furLight}"/>
+            <polygon points="114,106 126,106 120,112" fill="#ff5c8a"/>
+            <path d="M108 122 Q120 112 132 122" fill="none" stroke="${outline}" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Folded Paws (Hath Jode Hue 🙏) -->
+            <g transform="translate(0, 4)">
+              <ellipse cx="110" cy="166" rx="12" ry="22" transform="rotate(-10 110 166)" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+              <ellipse cx="130" cy="166" rx="12" ry="22" transform="rotate(10 130 166)" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+              <line x1="120" y1="146" x2="120" y2="186" stroke="${outline}" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (mood === 'happy') {
+        return `
+          <svg viewBox="0 0 240 240" class="w-full h-full cat-happy overflow-visible">
+            <!-- Floating Hearts & Stars -->
+            <text x="26" y="64" font-size="24" class="sparkle-item">💖</text>
+            <text x="184" y="58" font-size="24" class="sparkle-item" style="animation-delay:0.4s">✨</text>
+            <text x="190" y="136" font-size="22" class="sparkle-item" style="animation-delay:0.8s">🌸</text>
+            <text x="24" y="142" font-size="22" class="sparkle-item" style="animation-delay:1.1s">⭐</text>
+
+            <!-- Happy Wagging Tail -->
+            <g class="cat-tail">
+              <path d="M168 175 Q220 138 202 100" fill="none" stroke="${outline}" stroke-width="18" stroke-linecap="round"/>
+              <path d="M168 175 Q220 138 202 100" fill="none" stroke="${furMain}" stroke-width="12" stroke-linecap="round"/>
+            </g>
+
+            <!-- Body -->
+            <ellipse cx="120" cy="176" rx="52" ry="47" fill="${furMain}" stroke="${outline}" stroke-width="3.5"/>
+            <ellipse cx="120" cy="183" rx="34" ry="33" fill="${furLight}"/>
+            <ellipse cx="94" cy="218" rx="16" ry="9" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+            <ellipse cx="146" cy="218" rx="16" ry="9" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+
+            <!-- Ears -->
+            <polygon points="70,84 58,28 106,60" fill="${furMain}" stroke="${outline}" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="74,75 67,42 96,62" fill="#ff9ebb"/>
+            <polygon points="170,84 182,28 134,60" fill="${furMain}" stroke="${outline}" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="166,75 173,42 144,62" fill="#ff9ebb"/>
+
+            <!-- Head -->
+            <ellipse cx="120" cy="95" rx="60" ry="49" fill="${furMain}" stroke="${outline}" stroke-width="3.5"/>
+
+            <!-- Joyful Arched Eyes ^ ^ -->
+            <path d="M82 94 Q95 78 108 94" fill="none" stroke="${outline}" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M132 94 Q145 78 158 94" fill="none" stroke="${outline}" stroke-width="4.5" stroke-linecap="round"/>
+
+            <!-- Rosy Cheeks -->
+            <ellipse cx="76" cy="105" rx="11" ry="6.5" fill="${blush}" opacity="0.85"/>
+            <ellipse cx="164" cy="105" rx="11" ry="6.5" fill="${blush}" opacity="0.85"/>
+
+            <!-- Big Open Happy Mouth -->
+            <ellipse cx="120" cy="112" rx="20" ry="14" fill="${furLight}"/>
+            <polygon points="114,103 126,103 120,109" fill="#ff5c8a"/>
+            <path d="M108 112 Q120 131 132 112 Z" fill="#ff477e" stroke="${outline}" stroke-width="2" stroke-linejoin="round"/>
+
+            <!-- Raised Cheering Paws -->
+            <ellipse cx="70" cy="142" rx="13" ry="18" transform="rotate(-35 70 142)" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+            <ellipse cx="170" cy="142" rx="13" ry="18" transform="rotate(35 170 142)" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+          </svg>
+        `;
+      }
+
+      // Default 'cute' hopeful cartoon cat
+      return `
+        <svg viewBox="0 0 240 240" class="w-full h-full cat-breathe overflow-visible">
+          <ellipse cx="120" cy="224" rx="58" ry="10" fill="rgba(216, 27, 96, 0.14)"/>
+
+          <!-- Wagging Tail -->
+          <g class="cat-tail">
+            <path d="M168 178 Q216 162 206 122 Q200 105 186 118" fill="none" stroke="${outline}" stroke-width="18" stroke-linecap="round"/>
+            <path d="M168 178 Q216 162 206 122 Q200 105 186 118" fill="none" stroke="${furMain}" stroke-width="12" stroke-linecap="round"/>
+          </g>
+
+          <!-- Body -->
+          <ellipse cx="120" cy="176" rx="52" ry="47" fill="${furMain}" stroke="${outline}" stroke-width="3.5"/>
+          <ellipse cx="120" cy="183" rx="34" ry="33" fill="${furLight}"/>
+          <ellipse cx="94" cy="218" rx="16" ry="9" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+          <ellipse cx="146" cy="218" rx="16" ry="9" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+
+          <!-- Ears -->
+          <g class="cat-ear-l">
+            <polygon points="70,84 58,28 106,60" fill="${furMain}" stroke="${outline}" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="74,75 67,42 96,62" fill="#ff9ebb"/>
+          </g>
+          <g class="cat-ear-r">
+            <polygon points="170,84 182,28 134,60" fill="${furMain}" stroke="${outline}" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="166,75 173,42 144,62" fill="#ff9ebb"/>
+          </g>
+
+          <!-- Head -->
+          <ellipse cx="120" cy="95" rx="60" ry="49" fill="${furMain}" stroke="${outline}" stroke-width="3.5"/>
+          <path d="M111 49 L111 63 M120 47 L120 66 M129 49 L129 63" stroke="${furShade}" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- Big Puppy Blinking Eyes -->
+          <g class="cat-eye-blink">
+            <ellipse cx="95" cy="92" rx="12" ry="13" fill="#29150c"/>
+            <circle cx="91" cy="87" r="4.8" fill="#ffffff"/>
+            <circle cx="99" cy="96" r="2.2" fill="#ffffff"/>
+            <ellipse cx="145" cy="92" rx="12" ry="13" fill="#29150c"/>
+            <circle cx="141" cy="87" r="4.8" fill="#ffffff"/>
+            <circle cx="149" cy="96" r="2.2" fill="#ffffff"/>
+          </g>
+
+          <!-- Blush -->
+          <ellipse cx="77" cy="106" rx="10" ry="6" fill="${blush}" opacity="0.75"/>
+          <ellipse cx="163" cy="106" rx="10" ry="6" fill="${blush}" opacity="0.75"/>
+
+          <!-- Muzzle -->
+          <ellipse cx="120" cy="112" rx="20" ry="14" fill="${furLight}"/>
+          <polygon points="114,104 126,104 120,111" fill="#ff5c8a" stroke="${outline}" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M110 116 Q120 123 130 116" fill="none" stroke="${outline}" stroke-width="2.8" stroke-linecap="round"/>
+
+          <!-- Whiskers -->
+          <path d="M66 96 L44 91 M66 105 L44 108 M174 96 L196 91 M174 105 L196 108" stroke="${outline}" stroke-width="2.2" stroke-linecap="round"/>
+
+          <!-- Front Paws -->
+          <ellipse cx="96" cy="176" rx="14" ry="12" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+          <ellipse cx="144" cy="176" rx="14" ry="12" fill="${furLight}" stroke="${outline}" stroke-width="3"/>
+        </svg>
+      `;
+    }
+
+    // ==========================================
+    // 4. REALISTIC LAYERED WHITE & PINK POPPING ROSES
+    // ==========================================
+    let roseIdCounter = 0;
+    function createRoseSVG(colorType) {
+      roseIdCounter++;
+      const uid = `pop-${roseIdCounter}`;
+      return `
+        <svg width="52" height="52" viewBox="0 0 48 48">
+          ${getRealisticRoseMarkup(colorType, uid)}
+        </svg>
+      `;
+    }
+
+    function spawnPoppingRose(burst = false) {
+      const container = document.getElementById('roses-container');
+      if (!container) return;
+
+      const rose = document.createElement('div');
+      rose.className = 'pop-rose';
+
+      // Strictly white and pink realistic roses
+      const chosen = Math.random() > 0.48 ? 'pink' : 'white';
+      rose.innerHTML = createRoseSVG(chosen);
+
+      const leftPos = Math.random() * 92 + 2;
+      const duration = burst ? (3.6 + Math.random() * 2.2) : (6.2 + Math.random() * 3.8);
+      const scale = 0.8 + Math.random() * 0.55;
+
+      rose.style.left = `${leftPos}vw`;
+      rose.style.setProperty('--dur', `${duration}s`);
+      rose.style.transform = `scale(${scale})`;
+
+      container.appendChild(rose);
+
+      setTimeout(() => {
+        if (rose.parentNode) rose.parentNode.removeChild(rose);
+      }, duration * 1000);
+    }
+
+    // Initialize Page 1 cat and start continuous white & pink rose pops
+    document.getElementById('cat-slot-1').innerHTML = getCatSVG('bouquet');
+    setInterval(() => spawnPoppingRose(false), 620);
+    for (let i = 0; i < 9; i++) {
+      setTimeout(() => spawnPoppingRose(false), i * 200);
+    }
+
+    // ==========================================
+    // 5. NAVIGATION & SCREEN TRANSITIONS (5 PAGES)
+    // ==========================================
+    function goToScreen(screenId) {
+      const sections = ['screen-welcome', 'screen-naraz', 'screen-apology', 'screen-insta', 'screen-final'];
+      sections.forEach(id => document.getElementById(id).classList.add('hidden'));
+
+      // Hide floating dodging button whenever changing screens
+      const dodgingBtn = document.getElementById('dodging-btn');
+      dodgingBtn.classList.add('hidden');
+
+      const target = document.getElementById(screenId);
+      target.classList.remove('hidden');
+
+      // Burst extra realistic white & pink roses on screen switch
+      for (let i = 0; i < 7; i++) {
+        setTimeout(() => spawnPoppingRose(true), i * 95);
+      }
+
+      if (screenId === 'screen-welcome') {
+        currentStage = 1;
+        document.getElementById('cat-slot-1').innerHTML = getCatSVG('bouquet');
+      } else if (screenId === 'screen-naraz') {
+        currentStage = 2;
+        attemptsStage1 = 0;
+        document.getElementById('cat-slot-2').innerHTML = getCatSVG('cute');
+        document.getElementById('qasam-bubble-1').classList.add('hidden');
+        document.getElementById('plead-text-1').classList.add('opacity-0', 'scale-90');
+        document.getElementById('initial-dodge-1').classList.remove('invisible');
+      } else if (screenId === 'screen-apology') {
+        currentStage = 3;
+        document.getElementById('cat-slot-apology').innerHTML = getCatSVG('apology');
+      } else if (screenId === 'screen-insta') {
+        currentStage = 4;
+        attemptsStage2 = 0;
+        document.getElementById('cat-slot-3').innerHTML = getCatSVG('cute');
+        document.getElementById('qasam-bubble-2').classList.add('hidden');
+        document.getElementById('plead-text-2').classList.add('opacity-0', 'scale-90');
+        document.getElementById('initial-dodge-2').classList.remove('invisible');
+      } else if (screenId === 'screen-final') {
+        currentStage = 5;
+        document.getElementById('cat-slot-4').innerHTML = getCatSVG('happy');
+        for (let i = 0; i < 20; i++) {
+          setTimeout(() => spawnPoppingRose(true), i * 110);
+        }
+      }
+    }
+
+    // Support pressing "Enter" key on Welcome Screen
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && currentStage === 1) {
+        goToScreen('screen-naraz');
+      }
+    });
+
+    // ==========================================
+    // 6. DODGING BUTTON & PLEADING LOGIC
+    //    - Page 2: 'Yes' dodges around screen, 'No' stays steady
+    //    - Page 4: 'No' dodges around screen, 'Yes' stays steady
+    // ==========================================
+    function dodgeCurrentStage() {
+      if (currentStage === 2) dodgeTrigger(1);
+      else if (currentStage === 4) dodgeTrigger(2);
+    }
+
+    function dodgeTrigger(stageNum) {
+      const dodgingBtn = document.getElementById('dodging-btn');
+      const initialBtn = document.getElementById(`initial-dodge-${stageNum}`);
+      const pleadEl = document.getElementById(`plead-text-${stageNum}`);
+      const targetBtn = document.getElementById(`target-btn-${stageNum}`);
+      const qasamBubble = document.getElementById(`qasam-bubble-${stageNum}`);
+      const catSlot = document.getElementById(`cat-slot-${stageNum + 1}`);
+
+      // Swap static button with floating evasive button
+      if (!initialBtn.classList.contains('invisible')) {
+        initialBtn.classList.add('invisible');
+        dodgingBtn.textContent = stageNum === 1 ? "Yes 😤" : "No 🙈";
+        dodgingBtn.classList.remove('hidden');
+      }
+
+      let count = 0;
+      let msgList = [];
+      if (stageNum === 1) {
+        attemptsStage1++;
+        count = attemptsStage1;
+        msgList = pleadingMessagesStage1;
+      } else {
+        attemptsStage2++;
+        count = attemptsStage2;
+        msgList = pleadingMessagesStage2;
+      }
+
+      // Show pleading Hinglish text directly above the steady target button
+      const msgIndex = (count - 1) % msgList.length;
+      pleadEl.textContent = msgList[msgIndex];
+      pleadEl.classList.remove('opacity-0', 'scale-90');
+      pleadEl.classList.add('opacity-100', 'scale-100');
+
+      pleadEl.style.transform = 'scale(1.08)';
+      setTimeout(() => {
+        pleadEl.style.transform = 'scale(1)';
+      }, 150);
+
+      // After MORE THAN 5 attempts (> 5), cartoon cat cries with folded hands ("Tumhe meri qasam")
+      if (count > 5) {
+        if (qasamBubble.classList.contains('hidden')) {
+          qasamBubble.classList.remove('hidden');
+          catSlot.innerHTML = getCatSVG('crying');
+        }
+      }
+
+      // Keep dodging button strictly within screen bounds and never overlapping the target button
+      const btnWidth = dodgingBtn.offsetWidth || 120;
+      const btnHeight = dodgingBtn.offsetHeight || 50;
+      const padding = 18;
+
+      const maxX = Math.max(padding + 10, window.innerWidth - btnWidth - padding);
+      const maxY = Math.max(padding + 70, window.innerHeight - btnHeight - padding);
+
+      const targetRect = targetBtn.getBoundingClientRect();
+
+      let newX = padding;
+      let newY = padding + 70;
+      let safe = false;
+      let tries = 0;
+
+      while (!safe && tries < 35) {
+        newX = Math.floor(padding + Math.random() * (maxX - padding));
+        newY = Math.floor((padding + 65) + Math.random() * (maxY - (padding + 65)));
+
+        const overlapsTarget = !(
+          newX + btnWidth < targetRect.left - 30 ||
+          newX > targetRect.right + 30 ||
+          newY + btnHeight < targetRect.top - 56 ||
+          newY > targetRect.bottom + 30
+        );
+
+        if (!overlapsTarget) {
+          safe = true;
+        }
+        tries++;
+      }
+
+      dodgingBtn.style.left = `${newX}px`;
+      dodgingBtn.style.top = `${newY}px`;
+    }
+
+    // ==========================================
+    // 7. TARGET BUTTON HANDLERS (HAPPY CAT CELEBRATION)
+    // ==========================================
+    function handleTargetNaraz() {
+      // She clicked "No" (Not angry anymore!) -> Moves to Page 3 (Apology)
+      document.getElementById('dodging-btn').classList.add('hidden');
+      document.getElementById('qasam-bubble-1').classList.add('hidden');
+
+      const catSlot = document.getElementById('cat-slot-2');
+      catSlot.innerHTML = getCatSVG('happy');
+
+      const pleadEl = document.getElementById('plead-text-1');
+      pleadEl.textContent = "Yayyy!! Mujhe pata tha! 💖🐱";
+      pleadEl.classList.remove('opacity-0', 'scale-90');
+      pleadEl.classList.add('opacity-100', 'scale-100');
+
+      for (let i = 0; i < 12; i++) {
+        setTimeout(() => spawnPoppingRose(true), i * 75);
+      }
+
+      setTimeout(() => {
+        goToScreen('screen-apology');
+      }, 1350);
+    }
+
+    function handleApologyForgiven() {
+      // She clicked "Chalo maaf kiya" -> Happy cat & transitions to Page 4 (Instagram)
+      const catSlot = document.getElementById('cat-slot-apology');
+      catSlot.innerHTML = getCatSVG('happy');
+
+      for (let i = 0; i < 12; i++) {
+        setTimeout(() => spawnPoppingRose(true), i * 70);
+      }
+
+      setTimeout(() => {
+        goToScreen('screen-insta');
+      }, 1050);
+    }
+
+    function handleTargetInsta() {
+      // She clicked "Yes" (Will follow back on Instagram!) -> Moves to Page 5 (Finale)
+      document.getElementById('dodging-btn').classList.add('hidden');
+      document.getElementById('qasam-bubble-2').classList.add('hidden');
+
+      const catSlot = document.getElementById('cat-slot-3');
+      catSlot.innerHTML = getCatSVG('happy');
+
+      const pleadEl = document.getElementById('plead-text-2');
+      pleadEl.textContent = "Thank youuu!! 🥰✨";
+      pleadEl.classList.remove('opacity-0', 'scale-90');
+      pleadEl.classList.add('opacity-100', 'scale-100');
+
+      setTimeout(() => {
+        goToScreen('screen-final');
+      }, 1050);
+    }
+
+    // ==========================================
+    // 8. SOFT SYNTHESIZED MUSIC BOX MELODY
+    // ==========================================
+    let audioCtx = null;
+    let musicPlaying = false;
+    let melodyTimer = null;
+
+    const melodyNotes = [
+      523.25, 659.25, 783.99, 659.25,
+      587.33, 698.46, 880.00, 698.46,
+      523.25, 659.25, 783.99, 1046.50,
+      987.77, 783.99, 659.25, 587.33
+    ];
+    let noteIdx = 0;
+
+    function playNextNote() {
+      if (!musicPlaying || !audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(melodyNotes[noteIdx], audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.75);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.8);
+
+      noteIdx = (noteIdx + 1) % melodyNotes.length;
+    }
+
+    function toggleMusic() {
+      const label = document.getElementById('music-label');
+      const icon = document.getElementById('music-icon');
+
+      if (!musicPlaying) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        musicPlaying = true;
+        label.textContent = "Music On";
+        icon.textContent = "🎶";
+        playNextNote();
+        melodyTimer = setInterval(playNextNote, 520);
+      } else {
+        musicPlaying = false;
+        label.textContent = "Music Off";
+        icon.textContent = "🎵";
+        clearInterval(melodyTimer);
+      }
+    }
+  </script>
+</body>
+</html>
